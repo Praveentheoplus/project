@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EmpowerSafe - Safety & Well-being Platform</title>
+ 
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --secondary: #7c3aed;
+            --accent: #ec4899;
+            --light: #f5f3ff;
+            --dark: #1e1b4b;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f9fafb;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        .emergency-btn {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+        }
+        
+        .chat-bubble {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 100;
+        }
+        
+        #chat-container {
+            transition: all 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="gradient-bg text-white shadow-lg">
+        <div class="container mx-auto px-6 py-3">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-4">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/0afaf0ef-d7cc-40c7-86c4-892831c38bb8.png" alt="EmpowerSafe logo showing a protective shield with heart symbol" class="h-10">
+                    <span class="font-bold text-xl">EmpowerSafe</span>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="hover:text-gray-200">Home</a>
+                    <a href="#features" class="hover:text-gray-200">Features</a>
+                    <a href="#resources" class="hover:text-gray-200">Resources</a>
+                    <a href="#counseling" class="hover:text-gray-200">Counseling</a>
+                    <a href="#games" class="hover:text-gray-200">Activities</a>
+                    <button id="login-btn" class="bg-white text-indigo-600 px-4 py-2 rounded-lg font-medium">Login</button>
+                </div>
+                <button class="md:hidden focus:outline-none" id="mobile-menu-btn">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+            <div class="md:hidden hidden py-4" id="mobile-menu">
+                <a href="#home" class="block py-2 px-4 hover:bg-indigo-700 rounded">Home</a>
+                <a href="#features" class="block py-2 px-4 hover:bg-indigo-700 rounded">Features</a>
+                <a href="#resources" class="block py-2 px-4 hover:bg-indigo-700 rounded">Resources</a>
+                <a href="#counseling" class="block py-2 px-4 hover:bg-indigo-700 rounded">Counseling</a>
+                <a href="#games" class="block py-2 px-4 hover:bg-indigo-700 rounded">Activities</a>
+                <button id="mobile-login-btn" class="block w-full text-left py-2 px-4 bg-white text-indigo-600 rounded-lg font-medium mt-2">Login</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="gradient-bg text-white py-20">
+        <div class="container mx-auto px-6 flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 mb-10 md:mb-0">
+                <h1 class="text-4xl md:text-5xl font-bold mb-6">Safe Spaces for Women & Children</h1>
+                <p class="text-xl mb-8">A secure online platform integrating virtual counseling, safety resources, and empowering tools for mental well-being and legal awareness.</p>
+                <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
+                    <button class="bg-white text-indigo-600 px-6 py-3 rounded-lg font-semibold hover:bg-gray-100 transition">Get Started</button>
+                    <button class="emergency-btn bg-red-500 text-white px-6 py-3 rounded-lg font-semibold hover:bg-red-600 transition">Emergency Help</button>
+                </div>
+            </div>
+            <div class="md:w-1/2 flex justify-center">
+                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/ce04a77c-2bb4-482f-a5ab-1c2277a33fe6.png" alt="Happy diverse group of women and children in a safe environment with protective shield graphics" class="rounded-lg shadow-xl">
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-bold text-center mb-16">Our Comprehensive Features</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div class="bg-gray-50 p-6 rounded-xl shadow-sm card-hover transition">
+                    <div class="text-indigo-500 mb-4">
+                        <i class="fas fa-headset text-4xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Virtual Counseling</h3>
+                    <p class="text-gray-600">24/7 access to professional counselors through secure video, chat, or phone sessions.</p>
+                </div>
+                
+                <!-- Feature 2 -->
+                <div class="bg-gray-50 p-6 rounded-xl shadow-sm card-hover transition">
+                    <div class="text-indigo-500 mb-4">
+                        <i class="fas fa-gamepad text-4xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Gamified Activities</h3>
+                    <p class="text-gray-600">Interactive games and challenges that teach safety skills and promote mental well-being.</p>
+                </div>
+                
+                <!-- Feature 3 -->
+                <div class="bg-gray-50 p-6 rounded-xl shadow-sm card-hover transition">
+                    <div class="text-indigo-500 mb-4">
+                        <i class="fas fa-gavel text-4xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Legal Rights Awareness</h3>
+                    <p class="text-gray-600">Comprehensive information about legal protections and rights in easy-to-understand formats.</p>
+                </div>
+                
+                <!-- Feature 4 -->
+                <div class="bg-gray-50 p-6 rounded-xl shadow-sm card-hover transition">
+                    <div class="text-indigo-500 mb-4">
+                        <i class="fas fa-shield-alt text-4xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Safety Resources</h3>
+                    <p class="text-gray-600">Curated safety plans, emergency contacts, and step-by-step guides for dangerous situations.</p>
+                </div>
+                
+                <!-- Feature 5 -->
+                <div class="bg-gray-50 p-6 rounded-xl shadow-sm card-hover transition">
+                    <div class="text-indigo-500 mb-4">
+                        <i class="fas fa-users text-4xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Support Community</h3>
+                    <p class="text-gray-600">Safe, moderated forums to connect with others who share similar experiences.</p>
+                </div>
+                
+                <!-- Feature 6 -->
+                <div class="bg-gray-50 p-6 rounded-xl shadow-sm card-hover transition">
+                    <div class="text-indigo-500 mb-4">
+                        <i class="fas fa-chart-line text-4xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Well-being Tracker</h3>
+                    <p class="text-gray-600">Personalized tools to monitor emotional state and receive support recommendations.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Counseling Section -->
+    <section id="counseling" class="py-20 bg-indigo-50">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-10 md:mb-0">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/a09fcad2-4966-4fdb-aaaf-0324dcf43ebb.png" alt="Virtual counseling session showing woman talking to therapist through video call" class="rounded-lg shadow-xl">
+                </div>
+                <div class="md:w-1/2 md:pl-12">
+                    <h2 class="text-3xl font-bold mb-6">Virtual Counseling Services</h2>
+                    <p class="text-gray-600 mb-6">Our platform connects you with licensed professionals specializing in trauma, domestic violence, child psychology, and women's mental health.</p>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-start">
+                            <div class="text-indigo-500 mr-4 mt-1">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold">Confidential & Secure</h4>
+                                <p class="text-gray-600 text-sm">End-to-end encrypted communication to protect your privacy.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="text-indigo-500 mr-4 mt-1">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold">Multiple Formats</h4>
+                                <p class="text-gray-600 text-sm">Choose video, voice, or text-based counseling based on your comfort level.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="text-indigo-500 mr-4 mt-1">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold">Specialized Support</h4>
+                                <p class="text-gray-600 text-sm">Counselors trained in trauma-informed care and crisis intervention.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button class="mt-8 bg-indigo-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-indigo-700 transition">Schedule a Session</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gamified Activities -->
+    <section id="games" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-bold text-center mb-6">Interactive Learning Through Play</h2>
+            <p class="text-center text-gray-600 max-w-2xl mx-auto mb-12">Our gamified activities make learning about safety and well-being engaging for all ages.</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Game 1 -->
+                <div class="bg-gray-50 rounded-xl overflow-hidden shadow-sm card-hover transition">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/03d88bd5-75fc-4ef5-9bc0-5c1d0f92062d.png" alt="Safety quest game interface showing cartoon characters learning emergency protocols" class="w-full">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2">Safety Quest</h3>
+                        <p class="text-gray-600 mb-4">An adventure game teaching children how to recognize and respond to unsafe situations.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-indigo-500 font-medium">Age 6-12</span>
+                            <button class="text-indigo-600 hover:text-indigo-800 font-medium">Play Now</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Game 2 -->
+                <div class="bg-gray-50 rounded-xl overflow-hidden shadow-sm card-hover transition">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/6a0994bf-f885-48fd-bbe9-74ccf7e5dbf0.png" alt="Emotion explorer interactive showing facial expressions and coping mechanisms" class="w-full">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2">Emotion Explorer</h3>
+                        <p class="text-gray-600 mb-4">Interactive exercises to help identify and manage emotions in healthy ways.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-indigo-500 font-medium">All Ages</span>
+                            <button class="text-indigo-600 hover:text-indigo-800 font-medium">Play Now</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Game 3 -->
+                <div class="bg-gray-50 rounded-xl overflow-hidden shadow-sm card-hover transition">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/4ef447fb-9cd7-49e7-9ff9-60ade9c235fb.png" alt="Legal literacy challenge board game interface with question cards" class="w-full">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2">Legal Literacy Challenge</h3>
+                        <p class="text-gray-600 mb-4">Trivia-style game teaching essential legal rights and protections.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-indigo-500 font-medium">Age 13+</span>
+                            <button class="text-indigo-600 hover:text-indigo-800 font-medium">Play Now</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resources Section -->
+    <section id="resources" class="py-20 bg-indigo-50">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-bold text-center mb-6">Essential Resources</h2>
+            <p class="text-center text-gray-600 max-w-2xl mx-auto mb-12">Curated information and tools to empower your safety and well-being journey.</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Resource 1 -->
+                <div class="bg-white p-6 rounded-xl shadow-sm card-hover transition flex flex-col">
+                    <div class="text-indigo-500 mb-4">
+                        <i class="fas fa-book text-3xl"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold mb-2">Safety Plans</h3>
+                    <p class="text-gray-600 mb-4 text-sm">Step-by-step guides for creating personalized safety strategies.</p>
+                    <button class="mt-auto text-indigo-600 hover:text-indigo-800 text-sm font-medium">View Resources</button>
+                </div>
+                
+                <!-- Resource 2 -->
+                <div class="bg-white p-6 rounded-xl shadow-sm card-hover transition flex flex-col">
+                    <div class="text-indigo-500 mb-4">
+                        <i class="fas fa-phone-alt text-3xl"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold mb-2">Emergency Contacts</h3>
+                    <p class="text-gray-600 mb-4 text-sm">Local and national support services available 24/7.</p>
+                    <button class="mt-auto text-indigo-600 hover:text-indigo-800 text-sm font-medium">View Contacts</button>
+                </div>
+                
+                <!-- Resource 3 -->
+                <div class="bg-white p-6 rounded-xl shadow-sm card-hover transition flex flex-col">
+                    <div class="text-indigo-500 mb-4">
+                        <i class="fas fa-balance-scale text-3xl"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold mb-2">Legal Rights</h3>
+                    <p class="text-gray-600 mb-4 text-sm">Understand your legal protections and options.</p>
+                    <button class="mt-auto text-indigo-600 hover:text-indigo-800 text-sm font-medium">Learn More</button>
+                </div>
+                
+                <!-- Resource 4 -->
+                <div class="bg-white p-6 rounded-xl shadow-sm card-hover transition flex flex-col">
+                    <div class="text-indigo-500 mb-4">
+                        <i class="fas fa-heart text-3xl"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold mb-2">Self-Care</h3>
+                    <p class="text-gray-600 mb-4 text-sm">Techniques and practices for maintaining mental well-being.</p>
+                    <button class="mt-auto text-indigo-600 hover:text-indigo-800 text-sm font-medium">Explore</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Emergency Section -->
+    <section class="py-16 bg-red-50">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-3xl font-bold mb-4">Need Immediate Help?</h2>
+            <p class="text-gray-700 max-w-2xl mx-auto mb-8">If you're in immediate danger or need urgent assistance, our emergency protocols can help guide you to safety.</p>
+            <div class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-4">
+                <button class="emergency-btn bg-red-500 text-white px-8 py-4 rounded-lg font-bold hover:bg-red-600 transition text-lg">Emergency Assistance</button>
+                <button class="bg-white text-red-500 border border-red-500 px-8 py-4 rounded-lg font-bold hover:bg-red-50 transition text-lg">Quick Exit</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-bold text-center mb-12">Frequently Asked Questions</h2>
+            
+            <div class="max-w-3xl mx-auto space-y-4">
+                <!-- FAQ Item 1 -->
+                <div class="border-b border-gray-200 pb-4">
+                    <button class="faq-toggle w-full flex justify-between items-center text-left font-medium text-lg focus:outline-none">
+                        <span>Is my information on this platform secure?</span>
+                        <i class="fas fa-chevron-down transition-transform"></i>
+                    </button>
+                    <div class="faq-content mt-2 text-gray-600 hidden">
+                        <p>Yes, we prioritize your security and privacy. All data is encrypted, and we employ multiple layers of protection to keep your information safe. You can choose what information to share and with whom.</p>
+                    </div>
+                </div>
+                
+                <!-- FAQ Item 2 -->
+                <div class="border-b border-gray-200 pb-4">
+                    <button class="faq-toggle w-full flex justify-between items-center text-left font-medium text-lg focus:outline-none">
+                        <span>How can children use this platform safely?</span>
+                        <i class="fas fa-chevron-down transition-transform"></i>
+                    </button>
+                    <div class="faq-content mt-2 text-gray-600 hidden">
+                        <p>We have age-appropriate content filters, parental controls, and child-friendly interfaces. All counselor interactions are monitored for safety, and children are never left unsupervised on the platform.</p>
+                    </div>
+                </div>
+                
+                <!-- FAQ Item 3 -->
+                <div class="border-b border-gray-200 pb-4">
+                    <button class="faq-toggle w-full flex justify-between items-center text-left font-medium text-lg focus:outline-none">
+                        <span>Are the counseling services free?</span>
+                        <i class="fas fa-chevron-down transition-transform"></i>
+                    </button>
+                    <div class="faq-content mt-2 text-gray-600 hidden">
+                        <p>We offer both free and premium services. Basic counseling sessions with trained volunteers are free, while licensed professional counselors may charge fees, though we work to keep these affordable and offer scholarships.</p>
+                    </div>
+                </div>
+                
+                <!-- FAQ Item 4 -->
+                <div class="border-b border-gray-200 pb-4">
+                    <button class="faq-toggle w-full flex justify-between items-center text-left font-medium text-lg focus:outline-none">
+                        <span>What if someone is monitoring my device?</span>
+                        <i class="fas fa-chevron-down transition-transform"></i>
+                    </button>
+                    <div class="faq-content mt-2 text-gray-600 hidden">
+                        <p>Our platform includes a "Quick Exit" button that immediately redirects you to a neutral site. You can also use incognito mode and we recommend clearing browser history after use if you have privacy concerns.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chat Bubble -->
+    <div class="chat-bubble">
+        <button id="chat-btn" class="gradient-bg text-white rounded-full w-16 h-16 flex items-center justify-center shadow-lg hover:shadow-xl transition relative">
+            <i class="fas fa-comment-alt text-2xl"></i>
+            <span class="absolute -top-1 -right-1 bg-red-500 text-white rounded-full w-5 h-5 flex items-center justify-center text-xs">1</span>
+        </button>
+        
+        <div id="chat-container" class="hidden bg-white rounded-lg shadow-xl w-80 overflow-hidden">
+            <div class="gradient-bg text-white p-4 font-semibold flex justify-between items-center">
+                <span>Support Chat</span>
+                <button id="close-chat" class="focus:outline-none">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div id="chat-messages" class="p-4 h-64 overflow-y-auto bg-gray-50">
+                <div class="mb-4">
+                    <div class="bg-indigo-100 rounded-lg p-3 inline-block max-w-xs">
+                        <p>Hello! How can we help you today?</p>
+                    </div>
+                </div>
+            </div>
+            <div class="p-4 border-t border-gray-200">
+                <div class="flex space-x-2">
+                    <input type="text" id="chat-input" class="flex-grow border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="Type your message...">
+                    <button id="send-btn" class="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 transition">Send</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white">
+        <div class="container mx-auto px-6 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">EmpowerSafe</h3>
+                    <p class="text-gray-400">A secure platform for the safety and mental well-being of women and children.</p>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white">Home</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Counseling</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Resources</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Games</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Legal</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white">Privacy Policy</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Terms of Service</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Cookie Policy</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Contact</h4>
+                    <ul class="space-y-2">
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope mr-2 text-gray-400"></i>
+                            <span class="text-gray-400">support@empowersafe.org</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone-alt mr-2 text-gray-400"></i>
+                            <span class="text-gray-400">+1 (800) 555-SAFE</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-map-marker-alt mr-2 text-gray-400"></i>
+                            <span class="text-gray-400">123 Safety Ave, Secure City</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-8 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-400 mb-4 md:mb-0">© 2023 EmpowerSafe. All rights reserved.</p>
+                <div class="flex space-x-4">
+                    <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div id="login-modal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+        <div class="bg-white rounded-lg p-8 max-w-md w-full relative">
+            <button id="close-modal" class="absolute top-4 right-4 text-gray-500 hover:text-gray-700">
+                <i class="fas fa-times"></i>
+            </button>
+            
+            <h2 class="text-2xl font-bold mb-6 text-center">Welcome Back</h2>
+            
+            <form id="login-form">
+                <div class="mb-4">
+                    <label for="email" class="block text-gray-700 mb-2">Email</label>
+                    <input type="email" id="email" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                </div>
+                
+                <div class="mb-6">
+                    <label for="password" class="block text-gray-700 mb-2">Password</label>
+                    <input type="password" id="password" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                </div>
+                
+                <button type="submit" class="gradient-bg text-white w-full py-3 rounded-lg font-semibold hover:opacity-90 transition">Login</button>
+                
+                <div class="mt-4 text-center">
+                    <a href="#" class="text-indigo-600 hover:text-indigo-800 text-sm">Forgot password?</a>
+                    <p class="text-gray-600 mt-2">Don't have an account? <a href="#" class="text-indigo-600 hover:text-indigo-800">Sign up</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+
+        // Toggle FAQ items
+        const faqToggles = document.querySelectorAll('.faq-toggle');
+        faqToggles.forEach(toggle => {
+            toggle.addEventListener('click', () => {
+                const content = toggle.nextElementSibling;
+                const icon = toggle.querySelector('i');
+                
+                content.classList.toggle('hidden');
+                icon.classList.toggle('rotate-180');
+            });
+        });
+
+        // Emergency button functionality
+        document.querySelectorAll('.emergency-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                // In a real implementation, this would trigger emergency protocols
+                alert('Emergency assistance requested. Connecting you with help immediately.');
+                
+                // Simulate calling emergency services
+                setTimeout(() => {
+                    alert('Emergency services have been alerted. They will contact you shortly.');
+                }, 2000);
+            });
+        });
+
+        // Quick exit button
+        document.querySelectorAll('button:contains("Quick Exit")').forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Redirect to a neutral site immediately
+                window.location.href = 'https://www.google.com';
+            });
+        });
+
+        // Chat functionality
+        const chatBtn = document.getElementById('chat-btn');
+        const chatContainer = document.getElementById('chat-container');
+        const closeChat = document.getElementById('close-chat');
+        const sendBtn = document.getElementById('send-btn');
+        const chatInput = document.getElementById('chat-input');
+        const chatMessages = document.getElementById('chat-messages');
+
+        chatBtn.addEventListener('click', () => {
+            chatContainer.classList.toggle('hidden');
+        });
+
+        closeChat.addEventListener('click', () => {
+            chatContainer.classList.add('hidden');
+        });
+
+        function sendMessage() {
+            const message = chatInput.value.trim();
+            if (message) {
+                // Add user message
+                chatMessages.innerHTML += `
+                    <div class="mb-4 flex justify-end">
+                        <div class="bg-indigo-600 text-white rounded-lg p-3 inline-block max-w-xs">
+                            <p>${message}</p>
+                        </div>
+                    </div>
+                `;
+
+                // Clear input
+                chatInput.value = '';
+
+                // Scroll to bottom
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+
+                // Simulate response
+                setTimeout(() => {
+                    chatMessages.innerHTML += `
+                        <div class="mb-4">
+                            <div class="bg-indigo-100 rounded-lg p-3 inline-block max-w-xs">
+                                <p>Thank you for your message. A counselor will respond shortly.</p>
+                            </div>
+                        </div>
+                    `;
+                    chatMessages.scrollTop = chatMessages.scrollHeight;
+                }, 1000);
+            }
+        }
+
+        sendBtn.addEventListener('click', sendMessage);
+        chatInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+
+        // Login modal functionality
+        const loginBtn = document.getElementById('login-btn');
+
